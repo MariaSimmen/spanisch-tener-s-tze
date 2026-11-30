@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El verbo tener</title>
+<style>
+:root{--bg:#fbf7f0;--card:#fff;--text:#2b2620;--muted:#7a7164;--line:#e6dfd2;--accent:#c8472b;--ok-bg:#d9f2de;--ok:#1e7a35;--bad-bg:#fbdcd8;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--card:#26221e;--text:#f1ebe0;--muted:#a79d8d;--line:#3a342d;--accent:#ee7a5e;--ok-bg:#1d4a2a;--ok:#7fdc97;--bad-bg:#59231f;--bad:#ff9a92}}
+:root[data-theme="dark"]{--bg:#1b1815;--card:#26221e;--text:#f1ebe0;--muted:#a79d8d;--line:#3a342d;--accent:#ee7a5e;--ok-bg:#1d4a2a;--ok:#7fdc97;--bad-bg:#59231f;--bad:#ff9a92}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.4}
+main{max-width:720px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.9rem;margin:0 0 4px;color:var(--accent)}
+p.task{font-size:1.1rem;margin:0 0 18px;font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:1.1rem}
+tr:last-child td{border-bottom:0}
+td.s{text-align:right;white-space:nowrap;padding-left:14px;font-weight:bold}
+td.r{padding-right:14px}
+td.m{width:1%;white-space:nowrap}
+input{width:8.5em;font:inherit;font-size:1.05rem;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);text-align:center}
+input:focus{outline:none;border-color:var(--accent)}
+input.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+input.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.bar{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;font-size:1rem;padding:10px 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+button.sec{background:transparent;color:var(--text);border:2px solid var(--line)}
+#score{color:var(--muted)}
+.hint{color:var(--muted);font-size:.9rem;margin-top:14px}
+@media (max-width:480px){td{font-size:1rem;padding:8px 4px}input{width:6.5em}}
+</style>
+</head>
+<body>
+<main>
+<h1>El verbo «tener»</h1>
+<p class="task">¿Qué tienen las personas? Formula frases con el verbo tener.</p>
+<div class="card"><table><tbody id="rows"></tbody></table></div>
+<div class="bar">
+<button id="check">Alle prüfen</button>
+<button class="sec" id="reset">Zurücksetzen</button>
+<span id="score"></span>
+</div>
+<p class="hint">Tipp: Achte auf Akzente (z. B. <b>é</b>). Mit der Eingabetaste prüfst du eine einzelne Zeile.</p>
+</main>
+<script>
+var items=[
+["Yo","tengo","una hermana."],
+["Él","tiene","un gato."],
+["Los perros","tienen","5 y 7 años."],
+["Mi padre","tiene","43 años."],
+["¿Tú","tienes","mascotas?"],
+["Nosotros","tenemos","clase de Español."],
+["Tú","tienes","un tío. Se llama Enrique."],
+["Ella","tiene","un libro en inglés."],
+["¿Vosotros","tenéis","amigos en España?"],
+["Las amigas","tienen","14 años."]
+];
+var tb=document.getElementById("rows");
+items.forEach(function(it,i){
+var tr=document.createElement("tr");
+tr.innerHTML='<td class="s"></td><td class="m"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Form von tener"></td><td class="r"></td>';
+tr.children[0].textContent=it[0];
+tr.children[2].textContent=it[2];
+var inp=tr.querySelector("input");
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check(i);var n=tb.querySelectorAll("input")[i+1];if(n)n.focus();}});
+inp.addEventListener("input",function(){inp.className="";document.getElementById("score").textContent="";});
+tb.appendChild(tr);
+});
+function check(i){
+var inp=tb.querySelectorAll("input")[i];
+var v=inp.value.trim().toLowerCase();
+if(!v){inp.className="";return null;}
+var ok=v===items[i][1];
+inp.className=ok?"ok":"bad";
+return ok;
+}
+document.getElementById("check").onclick=function(){
+var good=0;
+items.forEach(function(_,i){if(check(i))good++;});
+document.getElementById("score").textContent=good+" / "+items.length+" richtig";
+};
+document.getElementById("reset").onclick=function(){
+tb.querySelectorAll("input").forEach(function(x){x.value="";x.className="";});
+document.getElementById("score").textContent="";
+};
+</script>
+</body>
+</html>
